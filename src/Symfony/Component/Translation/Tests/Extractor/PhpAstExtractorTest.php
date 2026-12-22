@@ -117,6 +117,7 @@ final class PhpAstExtractorTest extends TestCase
                 'short-ternary-fallback' => 'prefixshort-ternary-fallback',
                 'ternary-duplicate' => 'prefixternary-duplicate',
                 'coalesce-fallback' => 'prefixcoalesce-fallback',
+                'ternary-with-empty-else' => 'prefixternary-with-empty-else',
                 'concat-dup' => 'prefixconcat-dup',
                 'concat-dupp' => 'prefixconcat-dupp',
                 'variable-assignation-concatenated' => 'prefixvariable-assignation-concatenated',
@@ -240,9 +241,9 @@ final class PhpAstExtractorTest extends TestCase
         $this->assertEquals(['sources' => [$filename.':2']], $catalogue->getMetadata('single-quoted key'));
         $this->assertEquals(['sources' => [$filename.':37']], $catalogue->getMetadata('other-domain-test-no-params-short-array', 'not_messages'));
         $this->assertEquals(['sources' => [$filename.':77']], $catalogue->getMetadata('ternary-duplicate'));
-        $this->assertEquals(['sources' => [$filename.':80']], $catalogue->getMetadata('concat-dup'));
-        $this->assertEquals(['sources' => [$filename.':91']], $catalogue->getMetadata('match-variable-draft'));
-        $this->assertEquals(['sources' => [$filename.':173']], $catalogue->getMetadata('variable-reused-first'));
+        $this->assertEquals(['sources' => [$filename.':82']], $catalogue->getMetadata('concat-dup'));
+        $this->assertEquals(['sources' => [$filename.':93']], $catalogue->getMetadata('match-variable-draft'));
+        $this->assertEquals(['sources' => [$filename.':175']], $catalogue->getMetadata('variable-reused-first'));
     }
 
     public function testExtractionFromIndentedHeredocNowdoc()

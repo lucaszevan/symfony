@@ -76,6 +76,8 @@ echo $view['translator']->trans('const-domain', [], PhpAstExtractorTest::OTHER_D
 <?php echo $view['translator']->trans($customTitle ?: 'short-ternary-fallback'); ?>
 <?php echo $view['translator']->trans($amended ? 'ternary-duplicate' : 'ternary-duplicate'); ?>
 <?php echo $view['translator']->trans($customTitle ?? 'coalesce-fallback'); ?>
+<?php echo $view['translator']->trans($customTitle ?? ''); ?>
+<?php echo $view['translator']->trans($amended ? 'ternary-with-empty-else' : ''); ?>
 <?php echo $view['translator']->trans('ternary-domain-key', [], $amended ? 'ternary_domain_a' : 'ternary_domain_b'); ?>
 <?php echo $view['translator']->trans(($amended ? 'concat-dup' : 'concat-du').($cancelled ? '' : 'p')); ?>
 <?php echo $view['translator']->trans($key = 'variable-assignation-'.'concatenated'); ?>
